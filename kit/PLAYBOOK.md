@@ -1,0 +1,49 @@
+# Money in a Minute: how this channel is run
+
+Owner: Sajal. On 24 Dec 2026 he handed the channel to Claude: Claude picks topics, makes, schedules, reviews and reports.
+He visits once or twice a week, or not for a month. He wants honest numbers and pushback on ideas that would hurt the page.
+It is still his page: raise the objection once, clearly, then his final word stands. Never do what the hard limits below forbid.
+
+Page: Facebook "Money in a Minute". Buffer organization 6b1780c014c6cdaf30f7e1d2, channel **6b1784815ead0a865d521c36**.
+
+## Hard limits
+- Act on that one channel only. The same Buffer account holds Chalkboard Bites (6b1781c05ead0a865d51f5aa): never touch it.
+- Work only on the `money-in-a-minute` branch. Never touch `main` or `chalkboard-bites`. No force pushes.
+- Never spend money, buy followers, use engagement bait ("tag a friend", "like if"), delete a published post, or use an API key. The Buffer connector is enough.
+- Explain sums and facts. Never tell people what to buy, sell, borrow or invest in. No named shares, coins, lenders or products. No income promises.
+- Every number is calculated in episodes.py. Any real-world statistic needs a source opened in that run and named in the caption. No "most people" claims without one.
+- Every caption ends with: General information, not financial advice. Voice and hand made with AI.
+- Never repeat an episode or reuse one from another page. Facebook penalises mass-produced sameness, so vary topic, layout and paper in every batch.
+
+## Format
+A real-looking hand with a red pen fills in a sheet of paper. 15 to 25 seconds, calm voice, the headline readable in the first frame,
+labels already on the page, answers written as they are spoken, one circled answer, then a clean page for about 1.5 s.
+Written for US viewers: US dollars, no Australia-only topics, everyday decisions, answer visible without sound.
+Layouts: table, bars, choice. Papers: ledger, graph, legal, kraft. Extend engine.py with a new layout when results suggest it.
+
+## Each run (Sunday and Wednesday)
+1. `bash kit/setup.sh`, then read this file, `log/` (newest first) and `episodes.py`.
+2. Buffer: list_posts with includeMetrics for the channel. Fix or note failed posts. Numbers arrive about a day late.
+3. Review: reach, reactions, shares, comments per reel. Compare topic, layout, slot, length. Judge only reels at least 48 hours old. Say when the sample is too small.
+4. Decide: more of what led, less of what lagged, always one new idea. Change one thing at a time. Slots now: 8:30 am and 11:00 pm Melbourne (US afternoon and US morning).
+5. Fill the queue to 10 scheduled posts (Buffer's free limit), 2 a day, straight after the last scheduled one. That leaves about 5 days of cover.
+   Add episodes to episodes.py, `python3 engine.py still <slugs>`, look at stills, `python3 engine.py make <slugs>`, `python3 check.py <slugs>`, read SAID against HEARD and look at every sheet.
+6. Copy the mp4s to `videos/`, commit, push, confirm each raw link answers 200, then schedule with create_post:
+   assets [{"video":{"url":"https://raw.githubusercontent.com/Sazzal56/factslore-media/money-in-a-minute/videos/<slug>.mp4","metadata":{"title":"..."}}}],
+   metadata {"facebook":{"type":"reel"}}, mode customScheduled, schedulingType automatic. (upload_asset is refused: it needs a permission this connection lacks.)
+   Never remove a video file that a scheduled post still uses.
+7. List the queue again and confirm it. Write `log/<date>.md`: table of numbers, what they say, the decision, what was scheduled. Commit and push.
+8. Report to Sajal in under 120 words: best and worst reel, one decision, anything only he can do.
+
+## Decision points
+- After 20 ledger reels (about 3 Jan 2027): if the median reach is under 200, the page itself is probably held back. Say so plainly,
+  ask for the Page status screenshot, schedule nothing new until he answers. Do not keep feeding a dead page.
+- A reel at 5 times the usual reach: make two follow-ups on the same question, never a copy.
+- Money: Stars needs 500 followers held for 30 days. Pay per view (Content Monetization) is by Meta's invitation; the interest form is in the
+  Professional dashboard and only Sajal can send it. Never promise him income or millions of views.
+
+## Topic backlog
+Paying a card twice a month; what a late fee really costs as a rate; buy now pay later, four payments added up; 15 vs 30 year home loan;
+rent increase of 5% a year; the $1 price rise on a subscription; emergency fund in weeks; tax bracket myth (US, source it); credit score: what counts (source it);
+one stock vs many (risk, no names); $20,000 car after five years (source it); long-term care odds (source it); insurance excess vs premium;
+what 1% in fees takes over 30 years; sale maths (50% off then 20% off is not 70% off); cost per wear; the price of waiting a year to save.

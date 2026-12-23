@@ -20,3 +20,5 @@ The owner of this repository asked for this separation.
 - Work only on this branch. Do not touch `main`.
 - `videos/` holds one .mp4 per video, named in lower case with hyphens.
 - Add new files; do not rename or delete a video that a scheduled post still uses.
+
+- How the channel is run: `kit/PLAYBOOK.md`. Results: `kit/log/`. Video maker: `kit/engine.py`, `kit/episodes.py`, `kit/check.py`.
