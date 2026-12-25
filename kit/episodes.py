@@ -56,5 +56,21 @@ EPS.append(dict(slug='just-five-dollars-a-day',kind='table',skin='kraft',icon='�
  rows=[(l,usd(v)) for l,v in five],end='Worth it? You choose.',
  steps=[("It's only five dollars a day.",['title']),("That's thirty-five a week.",['v0'],.35),('About a hundred and fifty a month.',['v1'],.3),('Over eighteen hundred a year.',['v2'],.25),('And in ten years, more than eighteen thousand dollars.',['v3','c3'],.35),("If you love it, keep it. Just know the price.",['end'],0)],
  cap="Not telling you to quit coffee. Small daily costs are easy to miss because nobody shows you the total.\n\nWhat's your $5 a day?\n\nGeneral information, not financial advice. Voice and hand made with AI.\n\n#budgeting #spending #money"))
+# ---------- 25 Dec 2026 batch: made early, waiting for uploads ----------
+tag=100;half=tag*.5;pay=half*.8;assert (half,pay,100-pay)==(50,40,60)
+EPS.append(dict(slug='fifty-off-then-twenty',kind='table',skin='kraft',icon='🏷️',title=['50% off, then','20% off'],sub='on a $100 jacket',
+ rows=[('Price tag',usd(tag)),('After 50% off',usd(half)),('Then 20% off',usd(pay)),('Real discount',f'{100-pay:.0f}%')],end='Not 70%.',
+ steps=[('Fifty percent off, then another twenty percent off. Is that seventy?',['title']),('Start with a hundred dollar jacket.',['v0'],.35),('Half off makes it fifty.',['v1'],.5),('The extra twenty percent only comes off the fifty. So you pay forty.',['v2'],.72),("That's sixty percent off.",['v3','c3'],.2),('Not seventy.',['end'],0)],
+ cap="The second discount is taken off the sale price, not the original price. That's why the two never simply add up.\n\nDid you say 70?\n\nExample price, before tax. General information, not financial advice. Voice and hand made with AI.\n\n#sales #shopping #math"))
+rn=[(y,1500*1.05**y) for y in(0,5,10,15)];assert rn[3][1]/1500>2
+EPS.append(dict(slug='rent-up-five-percent',kind='bars',skin='graph',icon='🏠',title=['Rent goes up','5% a year'],sub='starting at $1,500 a month',
+ bars=[('Now' if y==0 else f'{y} years',usd(v),v) for y,v in rn],end='More than double.',
+ steps=[('Your rent goes up five percent a year. Sounds small.',['title']),('Today you pay fifteen hundred a month.',['b0','v0'],.1),('In five years, about nineteen hundred.',['b1','v1'],.05),('In ten, over twenty-four hundred.',['b2','v2'],.05),('In fifteen, more than three thousand one hundred.',['b3','v3','c3'],0),('Same home. More than double the rent.',['end'],.3)],
+ cap="Each rise is worked out on the last one, so the increases themselves keep getting bigger.\n\nThis uses 5% every year as an example. Real rents rise by different amounts, and sometimes fall. General information, not financial advice. Voice and hand made with AI.\n\n#rent #costofliving #money"))
+fe=[(f,100000*(1.06-f/100)**30) for f in(0,1,2)]
+EPS.append(dict(slug='only-a-one-percent-fee',kind='choice',skin='legal',icon='🔍',title=["It's only","a 1% fee"],sub='$100,000 left to grow for 30 years',
+ opts=[('🙂','No fee','grows 6% a year',usd(fe[0][1])),('😐','1% fee','leaves 5% a year',usd(fe[1][1])),('😬','2% fee','leaves 4% a year',usd(fe[2][1]))],end='1% cost '+usd(fe[0][1]-fe[1][1]),
+ steps=[("It's only a one percent fee. On a hundred thousand dollars, for thirty years.",['title','sub']),('With no fee, it grows to about five hundred and seventy-four thousand.',['v0'],.5),('With a one percent fee, about four hundred and thirty-two.',['v1','c1'],.4),('Two percent, about three twenty-four.',['v2'],.4),('That one percent cost over a hundred and forty thousand dollars.',['end'],.3)],
+ cap="A yearly fee is taken from the whole balance, not just the growth, and the money it takes never gets to grow.\n\nThis assumes a steady 6% a year before fees. Real returns go up and down and aren't guaranteed. Tax and inflation aren't included. General information, not financial advice. Voice and hand made with AI.\n\n#fees #compoundinterest #money"))
 if __name__=='__main__':
     for e in EPS:print(e['slug'],e.get('rows') or e.get('bars') or e.get('opts'),e.get('end'))
