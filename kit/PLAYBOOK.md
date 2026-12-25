@@ -17,7 +17,10 @@ Page: Facebook "Money in a Minute". Buffer organization 6b1780c014c6cdaf30f7e1d2
 - Act on that one channel only. The same Buffer account holds Chalkboard Bites (6b1781c05ead0a865d51f5aa): never touch it.
 - Work only on the `money-in-a-minute` branch. Never touch `main` or `chalkboard-bites`. No force pushes.
 - Never spend money, buy followers, use engagement bait ("tag a friend", "like if"), delete a published post, or buy API credits.
-- Buffer access: on 25 Dec the Buffer connector began refusing this page (403). Sajal chose to use his own Buffer API key instead, for this page only. Never write the key in this public repo, notes, logs or replies. It needs api.buffer.com allowed in his Claude network settings; if that is blocked, say so and do not look for a way around it.
+- Buffer access: Sajal's own Buffer API key, for this page only (his decision, 25 Dec). Do not use or reconnect the Buffer connector.
+  Never write the key in this public repo, notes, logs or replies. It lives in a private file outside the repo; `kit/buffer.py` reads it and is locked to this one channel.
+  Two addresses must be allowed in his Claude network settings: `api.buffer.com` (reading, scheduling; works since 25 Dec) and `uploads.buffer.com` (sending new videos).
+  If one is blocked, say so and do not look for a way around it.
 - Explain sums and facts. Never tell people what to buy, sell, borrow or invest in. No named shares, coins, lenders or products. No income promises.
 - Every number is calculated in episodes.py. Any real-world statistic needs a source opened in that run and named in the caption. No "most people" claims without one.
 - Every caption ends with: General information, not financial advice. Voice and hand made with AI.
@@ -31,17 +34,17 @@ Layouts: table, bars, choice. Papers: ledger, graph, legal, kraft. Extend engine
 
 ## Each run (Sunday and Wednesday)
 1. `bash kit/setup.sh`, then read this file, `log/` (newest first) and `episodes.py`.
-2. Buffer: list_posts with includeMetrics for the channel. Fix or note failed posts. Numbers arrive about a day late.
+2. `python3 kit/buffer.py check`, `queue`, then `sent 21` for the numbers. Fix or note failed posts. Numbers arrive about a day late.
 3. Review: reach, reactions, shares, comments per reel. Compare topic, layout, slot, length. Judge only reels at least 48 hours old. Say when the sample is too small.
 4. Decide: more of what led, less of what lagged, always one new idea. Change one thing at a time. Slots now: 8:30 am and 11:00 pm Melbourne (US afternoon and US morning).
 5. Fill the queue to 10 scheduled posts (Buffer's free limit), 2 a day, straight after the last scheduled one. That leaves about 5 days of cover.
    Add episodes to episodes.py, `python3 engine.py still <slugs>`, look at stills, `python3 engine.py make <slugs>`, `python3 check.py <slugs>`, read SAID against HEARD and look at every sheet.
-6. Copy the mp4s to `videos/`, commit, push, confirm each raw link answers 200, then schedule with create_post:
-   assets [{"video":{"url":"https://raw.githubusercontent.com/Sazzal56/factslore-media/money-in-a-minute/videos/<slug>.mp4","metadata":{"title":"..."}}}],
-   metadata {"facebook":{"type":"reel"}}, mode customScheduled, schedulingType automatic. (upload_asset is refused: it needs a permission this connection lacks.)
+6. Copy the mp4s to `videos/`, commit, push, confirm each raw link answers 200, then `python3 kit/buffer.py schedule <slug> 2026-12-29T08:30` (Melbourne time) as a dry run,
+   and again with `--go`. It uploads the video to Buffer, then schedules it as a reel. The key-based API does not accept a video link inside the post, only an uploaded video.
    Never remove a video file that a scheduled post still uses.
-7. List the queue again and confirm it. Write `log/<date>.md`: table of numbers, what they say, the decision, what was scheduled. Commit and push.
+7. `python3 kit/buffer.py queue` and confirm it. Write `log/<date>.md`: table of numbers, what they say, the decision, what was scheduled. Commit and push.
 8. Report to Sajal in under 120 words: best and worst reel, one decision, anything only he can do.
+9. Reviews arrive as scheduled messages in one chat, because that chat holds the key. Two are always booked ahead: each run books the one after next (Sunday and Wednesday, 10:20 am Melbourne).
 
 ## Decision points
 - After 20 ledger reels (about 3 Jan 2027): if the median reach is under 200, the page itself is probably held back. Say so plainly,
