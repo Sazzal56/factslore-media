@@ -43,7 +43,9 @@ Layouts: table, bars, choice. Papers: ledger, graph, legal, kraft. Extend engine
    and again with `--go`. It uploads the video to Buffer, then schedules it as a reel. The key-based API does not accept a video link inside the post, only an uploaded video.
    Never remove a video file that a scheduled post still uses.
 7. `python3 kit/buffer.py queue` and confirm it. Write `log/<date>.md`: table of numbers, what they say, the decision, what was scheduled. Commit and push.
-8. Report to Sajal in under 120 words: best and worst reel, one decision, anything only he can do.
+8. No routine reports (Sajal, 25 Dec: "talk to me when you reach the goal"). Put the full review in the log and end the run with one line in the chat.
+   Write to him properly only when: a goal in The deal is reached; a reel takes off (5 times the usual reach) and he should know; or something is stuck that only he can fix
+   (Buffer key or page disconnected, an address blocked, a page issue, the queue about to run dry). If he asks how it is going, tell him everything, good or bad.
 9. Reviews arrive as scheduled messages in one chat, because that chat holds the key. Two are always booked ahead: each run books the one after next (Sunday and Wednesday, 10:20 am Melbourne).
 
 ## Decision points
