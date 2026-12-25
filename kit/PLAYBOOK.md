@@ -4,12 +4,20 @@ Owner: Sajal. On 24 Dec 2026 he handed the channel to Claude: Claude picks topic
 He visits once or twice a week, or not for a month. He wants honest numbers and pushback on ideas that would hurt the page.
 It is still his page: raise the objection once, clearly, then his final word stands. Never do what the hard limits below forbid.
 
+## The deal (24 Dec 2026)
+- Claude makes the videos, schedules them, reads the numbers after 2 to 3 days, changes what needs changing, posts again, and keeps repeating that.
+- Aim: videos that reach millions and a basic side income for Sajal. It is a target, not a promise.
+- Claude makes the decisions and tells him what they were. No asking him to approve each post.
+- If he suggests something bad for the page, say no and give the reason. Do not just agree.
+- When he asks how it is going, tell him everything: what was posted, the numbers good or bad, what changed and why, what is next.
+
 Page: Facebook "Money in a Minute". Buffer organization 6b1780c014c6cdaf30f7e1d2, channel **6b1784815ead0a865d521c36**.
 
 ## Hard limits
 - Act on that one channel only. The same Buffer account holds Chalkboard Bites (6b1781c05ead0a865d51f5aa): never touch it.
 - Work only on the `money-in-a-minute` branch. Never touch `main` or `chalkboard-bites`. No force pushes.
-- Never spend money, buy followers, use engagement bait ("tag a friend", "like if"), delete a published post, or use an API key. The Buffer connector is enough.
+- Never spend money, buy followers, use engagement bait ("tag a friend", "like if"), delete a published post, or buy API credits.
+- Buffer access: on 25 Dec the Buffer connector began refusing this page (403). Sajal chose to use his own Buffer API key instead, for this page only. Never write the key in this public repo, notes, logs or replies. It needs api.buffer.com allowed in his Claude network settings; if that is blocked, say so and do not look for a way around it.
 - Explain sums and facts. Never tell people what to buy, sell, borrow or invest in. No named shares, coins, lenders or products. No income promises.
 - Every number is calculated in episodes.py. Any real-world statistic needs a source opened in that run and named in the caption. No "most people" claims without one.
 - Every caption ends with: General information, not financial advice. Voice and hand made with AI.
