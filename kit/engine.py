@@ -99,7 +99,7 @@ def layout(ep,rnd):
             cx=L+cw*(i+.5);e=El(l,cx,base+80,58,'label',al='c',maxw=cw-14);st.append(e);bh=hh*q/mx;N[f'b{i}']=barp(cx,base,cw*.6,bh);w=El(v,cx,base-bh-34,74,'value',RED,'c',maxw=cw+6);N[f'v{i}']=w;N[f'c{i}']=circle(w.box,i,20)
         ye=base+215
     elif ep['kind']=='choice':
-        n=len(ep['opts']);g=24;h=min(230,(bot-top-(120 if ep.get('end') else 0)-g*(n-1))/n)
+        n=len(ep['opts']);g=24;h=min(ep.get('optmax',230),(bot-top-(120 if ep.get('end') else 0)-g*(n-1))/n)
         for i,(e0,l,d,v) in enumerate(ep['opts']):
             y0=top+i*(h+g);r=skia.Rect.MakeLTRB(L-14,y0,Rr+10,y0+h)
             st.append((lambda r:lambda c:(c.drawRoundRect(r,22,22,P('ffffff',.45)),c.drawRoundRect(r,22,22,P(INK,.75,4.5))))(r))

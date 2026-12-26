@@ -57,6 +57,6 @@ Layouts: table, bars, choice. Papers: ledger, graph, legal, kraft. Extend engine
 
 ## Topic backlog
 Paying a card twice a month; what a late fee really costs as a rate; buy now pay later, four payments added up; 15 vs 30 year home loan;
-the $1 price rise on a subscription; emergency fund in weeks; tax bracket myth (US, source it); credit score: what counts (source it);
+the $1 price rise on a subscription; emergency fund in weeks; credit score: what counts (source it);
 one stock vs many (risk, no names); $20,000 car after five years (source it); long-term care odds (source it); insurance excess vs premium;
-cost per wear; the price of waiting a year to save.
+the price of waiting a year to save.
