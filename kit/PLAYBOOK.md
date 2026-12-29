@@ -30,7 +30,7 @@ Page: Facebook "Money in a Minute". Buffer organization 6b1780c014c6cdaf30f7e1d2
 A real-looking hand with a red pen fills in a sheet of paper. 15 to 25 seconds, calm voice, the headline readable in the first frame,
 labels already on the page, answers written as they are spoken, one circled answer, then a clean page for about 1.5 s.
 Written for US viewers: US dollars, no Australia-only topics, everyday decisions, answer visible without sound.
-Layouts: table, bars, choice. Papers: ledger, graph, legal, kraft. Extend engine.py with a new layout when results suggest it.
+Layouts: table, bars, choice, grid (100 one-dollar squares, set `lost`). Papers: ledger, graph, legal, kraft. Extend engine.py with a new layout when results suggest it.
 
 ## Each run (Sunday and Wednesday)
 1. `bash kit/setup.sh`, then read this file, `log/` (newest first) and `episodes.py`.
@@ -49,8 +49,8 @@ Layouts: table, bars, choice. Papers: ledger, graph, legal, kraft. Extend engine
 9. Reviews arrive as scheduled messages in one chat, because that chat holds the key. Two are always booked ahead: each run books the one after next (Sunday and Wednesday, 10:20 am Melbourne).
 
 ## Decision points
-- After 20 ledger reels (about 3 Jan 2027): if the median reach is under 200, the page itself is probably held back. Say so plainly,
-  ask for the Page status screenshot, schedule nothing new until he answers. Do not keep feeding a dead page.
+- After 20 ledger reels (about 3 Jan 2027): if the median reach is under 200, change the videos (opening, topics, format) and say so plainly.
+  Page status was checked on 25 Dec: no issues, recommendations active. So the page is not being held back, and the videos are what to fix.
 - A reel at 5 times the usual reach: make two follow-ups on the same question, never a copy.
 - Money: Stars needs 500 followers held for 30 days. Pay per view (Content Monetization) is by Meta's invitation; the interest form is in the
   Professional dashboard and only Sajal can send it. Never promise him income or millions of views.

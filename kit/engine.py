@@ -108,6 +108,16 @@ def layout(ep,rnd):
             w=El(v,Rr-24,y0+h*.62,80,'value',RED,'r',maxw=330);N[f'v{i}']=w;N[f'c{i}']=circle(w.box,i,20);N[f'u{i}']=under(a.box,i,10,8);N[f'x{i}']=strike(a.box,i)
             N[f't{i}']=tick(L+62,y0+h/2);N[f'n{i}']=cross(L+62,y0+h/2)
         ye=top+n*(h+g)+80
+    elif ep['kind']=='grid':  # 100 one-dollar squares; the pen crosses off the first ep['lost'], one path per row: g0, g1, ...
+        bw=(Rr-L)/10;bh=min(72,(1345-top)/10)
+        def cells(c):
+            for i in range(100):
+                x0,y0=L+bw*(i%10),top+bh*(i//10);c.drawRoundRect(skia.Rect.MakeLTRB(x0+4,y0+4,x0+bw-4,y0+bh-4),9,9,P('ffffff',.5));c.drawRoundRect(skia.Rect.MakeLTRB(x0+4,y0+4,x0+bw-4,y0+bh-4),9,9,P(INK,.6,3))
+                w=F('label',42).measureText('$1');c.drawString('$1',x0+bw/2-w/2,y0+bh/2+14,F('label',42),P(INK,.72))
+        st.append(cells)
+        for r in range((ep['lost']+9)//10):
+            k=min(10,ep['lost']-10*r);y0=top+bh*r;m=k*5;N[f'g{r}']=Path([(L+8+(bw*k-16)*i/m,y0+(10 if i%2 else bh-10)) for i in range(m+1)],8,a=.88,hard=True)
+        ye=top+bh*10+112
     if ep.get('end'):e=El(ep['end'],(L+Rr)/2,min(ye,1490),84,'value',RED,'c',maxw=Rr-L);N['end']=e;N['endu']=under(e.box,2,14);N['endc']=circle(e.box,1,18)
     return st,N
 # ---------- voice ----------
