@@ -4,6 +4,7 @@ Key: file named by BUFFER_KEY_FILE (default /home/claude/.private/buffer.key, mo
   python3 buffer.py queue                      everything scheduled, plus drafts and failed posts
   python3 buffer.py sent [days]                published posts with their numbers (default 14 days)
   python3 buffer.py schedule <slug> <when>     when = 2026-12-29T08:30 Melbourne time; add --go to really schedule it
+  python3 buffer.py unschedule <post id> [...] take back posts that are still waiting (never a published one); add --go to really do it
 Reading and scheduling use api.buffer.com. Video upload uses uploads.buffer.com. Both must be allowed in the network settings.
 """
 import datetime as dt,json,os,sys,time,urllib.error,urllib.request
@@ -48,11 +49,15 @@ def posts(status,metrics=False,after=None,extra=None):
     assert all(x['channelId']==CH for x in out)
     return out
 def local(s):return dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TZ).strftime('%a %d %b %H:%M') if s else '-'
+def episodes():
+    from episodes import EPS
+    from duels import DUELS
+    return EPS+DUELS
+NOTES=('General information, not financial advice. Voice and hand made with AI.','General information, not financial advice. Made with AI.')
 def slug(x):
     s=' '.join(str(a.get('source') or '') for a in x['assets']);
     if '/videos/' in s:return s.split('/videos/')[1].split('.mp4')[0]
-    from episodes import EPS  # uploaded assets lose the file name, so match the caption
-    n=lambda t:' '.join(t.split());return next((e['slug'] for e in EPS if n(e['cap'])==n(x['text'])),'')
+    n=lambda t:' '.join(t.split());return next((e['slug'] for e in episodes() if n(e['cap'])==n(x['text'])),'')
 def main(a):
     if not a:return print(__doc__)
     if a[0]=='check':print(channel())
@@ -63,13 +68,19 @@ def main(a):
         for x in posts(['sent'],True,extra={'dueAt':{'start':since.strftime('%Y-%m-%dT%H:%M:%SZ')}}):
             print(f"{local(x['sentAt'])}  {slug(x) or x['text'][:34]!r:<34} read {local(x['metricsUpdatedAt'])}  "+', '.join(f"{m['name']} {m['value']:g}" for m in x['metrics'])+f"  {x['externalLink']}")
     elif a[0]=='schedule':
-        from episodes import EPS
-        e=next(e for e in EPS if e['slug']==a[1]);when=dt.datetime.fromisoformat(a[2]).replace(tzinfo=TZ);url=RAW+e['slug']+'.mp4'
+        e=next(e for e in episodes() if e['slug']==a[1]);when=dt.datetime.fromisoformat(a[2]).replace(tzinfo=TZ);url=RAW+e['slug']+'.mp4'
         assert when>dt.datetime.now(TZ),'that time has passed'
-        assert e['cap'].count('General information, not financial advice. Voice and hand made with AI.')==1,'caption needs the notice'
+        assert sum(e['cap'].count(n) for n in NOTES)==1,'caption needs the notice'
         assert not any(slug(x)==e['slug'] for x in posts(['scheduled','sending','sent'])),'already posted or queued'
         r=urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=60);assert r.status==200 and int(r.headers['Content-Length'])>100000,'the video link does not answer'
         if '--go' not in a:return print('would schedule',e['slug'],when,url)
         channel();print(q(CREATE%'',{'i':body(e,when,upload(url,e['slug']+'.mp4'))})['createPost'])
+    elif a[0]=='unschedule':
+        waiting={x['id']:x for x in posts(['scheduled'])}  # this page only (posts() asserts the channel)
+        ids=[i for i in a[1:] if i!='--go'];assert ids and all(i in waiting for i in ids),'every id must be a post still waiting on this page'
+        for i in ids:
+            assert dt.datetime.fromisoformat(waiting[i]['dueAt'].replace('Z','+00:00'))>dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=5),'too close to its time'
+            print('taking back' if '--go' in a else 'would take back',local(waiting[i]['dueAt']),slug(waiting[i]))
+            if '--go' in a:print(q('mutation($i:DeletePostInput!){deletePost(input:$i){__typename ... on DeletePostSuccess{id} ... on MutationError{message}}}',{'i':{'id':i}})['deletePost'])
     else:print(__doc__)
 if __name__=='__main__':main(sys.argv[1:])
